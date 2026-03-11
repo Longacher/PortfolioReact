@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600;700&display=swap');
+
+/* --- DARK THEME (Default) --- */
+:root {
+  --bg-color: #0d1117;
+  --bg-grid: #161b22;
+  --card-bg: rgba(22, 27, 34, 0.6);
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+  --accent-blue: #58a6ff;
+  --accent-pink: #ff7b72;
+  --accent-green: #7ee787;
+  --accent-purple: #d2a8ff;
+  --border: #30363d;
+  --nav-bg: rgba(13, 17, 23, 0.85);
+  --code-bg: rgba(13, 17, 23, 0.85);
+  --glow-shadow: 0 0 20px rgba(88, 166, 255, 0.15);
+  --matrix-color: #0f0; /* Зеленый для матрицы */
+}
+
+/* --- LIGHT THEME --- */
+body.light-theme {
+  --bg-color: #f0f6fc;
+  --bg-grid: #d0d7de;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --text-main: #24292f;
+  --text-muted: #57606a;
+  --accent-blue: #0969da;
+  --accent-pink: #cf222e;
+  --accent-green: #1a7f37;
+  --accent-purple: #8250df;
+  --border: #d0d7de;
+  --nav-bg: rgba(240, 246, 252, 0.85);
+  --code-bg: rgba(255, 255, 255, 0.9);
+  --glow-shadow: 0 0 20px rgba(9, 105, 218, 0.15);
+  --matrix-color: #24292f; /* Черный для матрицы в светлой теме */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Fira Code', monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Сетка фона теперь использует переменную цвета */
+  background-image: 
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Скроллбар адаптируется под тему */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-green); }
+
+/* Глитч эффект (адаптирован) */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-color); /* Важно для перекрытия */
+  opacity: 0.8;
+}
+.glitch-text::before {
+  left: 2px; text-shadow: -1px 0 var(--accent-pink);
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -2px; text-shadow: -1px 0 var(--accent-blue);
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(20px, 9999px, 10px, 0); }
+  20% { clip: rect(60px, 9999px, 70px, 0); }
+  40% { clip: rect(20px, 9999px, 10px, 0); }
+  60% { clip: rect(80px, 9999px, 5px, 0); }
+  80% { clip: rect(10px, 9999px, 90px, 0); }
+  100% { clip: rect(50px, 9999px, 20px, 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip: rect(10px, 9999px, 80px, 0); }
+  20% { clip: rect(80px, 9999px, 10px, 0); }
+  40% { clip: rect(50px, 9999px, 20px, 0); }
+  60% { clip: rect(10px, 9999px, 60px, 0); }
+  80% { clip: rect(90px, 9999px, 10px, 0); }
+  100% { clip: rect(30px, 9999px, 70px, 0); }
+}
+
+/* Карточки */
+.code-block {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+.code-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.code-block:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15), var(--glow-shadow);
+}
+.code-block:hover::before { transform: translateX(100%); }
+
+/* Типографика */
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(88, 166, 255, 0.2);
+}
+.syntax-keyword { color: var(--accent-pink); }
+.syntax-function { color: var(--accent-blue); text-shadow: 0 0 5px rgba(88, 166, 255, 0.3); }
+.syntax-string { color: var(--accent-green); }
+.syntax-comment { color: var(--text-muted); font-style: italic; }
+
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background-color: var(--accent-green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  box-shadow: 0 0 10px var(--accent-green);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Кнопки */
+.btn-code {
+  background: rgba(88, 166, 255, 0.05);
+  border: 1px solid var(--accent-blue);
+  color: var(--accent-blue);
+  padding: 14px 28px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.btn-code::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 0%; height: 100%;
+  background: var(--accent-blue);
+  z-index: -1;
+  transition: width 0.3s ease;
+}
+.btn-code:hover {
+  color: var(--bg-color); /* Инверсия цвета текста при ховере */
+  box-shadow: 0 0 25px rgba(88, 166, 255, 0.4);
+  border-color: var(--accent-blue);
+}
+.btn-code:hover::before { width: 100%; }
+
+/* Toggle Button Styles */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: rotate(15deg);
+}
+
